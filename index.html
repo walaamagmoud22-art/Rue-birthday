@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Rue</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;text-align:center;color:#a13c70;
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#ffe5f0,#ffb8d6,#fff0f7);
+}
+section{
+ min-height:100vh;padding:35px 16px;
+ display:flex;align-items:center;justify-content:center;
+}
+.card{
+ width:100%;max-width:470px;padding:28px 18px;
+ background:#ffffffdf;border:2px solid white;
+ border-radius:28px;box-shadow:0 10px 35px #b84c8050;
+}
+h1{font-size:34px}
+p{line-height:1.8}
+button{
+ border:0;border-radius:30px;padding:14px 22px;
+ margin:10px;background:#e878a7;color:white;
+ font-size:16px;cursor:pointer;
+}
+.hidden{display:none!important}
+.gift{font-size:105px;animation:bounce 1.5s infinite;cursor:pointer}
+@keyframes bounce{50%{transform:translateY(-12px) rotate(5deg)}}
+.envelope{font-size:90px;cursor:pointer}
+.letter{
+ padding:20px;background:#fff5fa;
+ border:2px dashed #e878a7;border-radius:18px;line-height:2;
+}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gallery img{
+ width:100%;height:160px;object-fit:cover;
+ border:5px solid white;border-radius:16px;
+}
+.heart{
+ position:fixed;bottom:-40px;pointer-events:none;
+ animation:float 7s linear forwards;z-index:5;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.balloon{
+ position:fixed;bottom:-100px;font-size:48px;
+ animation:rise 8s linear forwards;pointer-events:none;
+}
+@keyframes rise{to{transform:translateY(-120vh)}}
+</style>
+</head>
+<body>
+
+<section id="s1">
+ <div class="card">
+  <p>♡ A magical surprise for someone special ♡</p>
+  <h1>Happy Birthday, Rue!</h1>
+  <p>Your special surprise is waiting...</p>
+  <div class="gift" onclick="next(2)">🎁</div>
+  <p>Tap the gift to open it!</p>
+  <button onclick="next(2)">OPEN YOUR GIFT ♡</button>
+ </div>
+</section>
+
+<section id="s2" class="hidden">
+ <div class="card">
+  <h1>Surprise! 🎉</h1>
+  <div style="font-size:65px">🎀💗✨</div>
+  <h2>Happy 20th Birthday!</h2>
+  <p>May your new chapter be full of happiness and beautiful memories.</p>
+  <button onclick="next(3)">OPEN YOUR LETTER 💌</button>
+ </div>
+</section>
+
+<section id="s3" class="hidden">
+ <div class="card">
+  <h1>A Little Letter For You</h1>
+  <div class="envelope" onclick="reveal()">💌</div>
+  <p>Tap the envelope!</p>
+  <div id="letter" class="letter hidden">
+   Dear Rue,<br>
+   I hope your birthday is as wonderful as you are.<br>
+   May your days be filled with laughter, happiness
+   and beautiful surprises.<br>
+   Thank you for being such a special part of my life.<br>
+   You deserve all the love in the world!<br>
+   With lots of love ♡
+  </div>
+  <button onclick="next(4)">OUR MEMORIES 📸</button>
+ </div>
+</section>
+
+<section id="s4" class="hidden">
+ <div class="card">
+  <h1>Our Little Memories ♡</h1>
+  <p>Choose photos from your phone:</p>
+  <input type="file" id="photos" accept="image/*" multiple>
+  <div class="gallery" id="gallery"></div>
+  <button onclick="next(5)">ONE LAST SURPRISE ✨</button>
+ </div>
+</section>
+
+<section id="s5" class="hidden">
+ <div class="card">
+  <div style="font-size:75px">🎂🎀💗</div>
+  <h1>You're So Special, Rue!</h1>
+  <p>May this year bring you endless happiness,
+  unforgettable adventures and dreams come true.</p>
+  <h2>Happy Birthday! ♡</h2>
+  <p>Made with love just for you.</p>
+  <button onclick="next(1)">START AGAIN ♡</button>
+ </div>
+</section>
+
+<script>
+function next(n){
+ for(let i=1;i<=5;i++)
+  document.getElementById("s"+i).classList.add("hidden");
+ document.getElementById("s"+n).classList.remove("hidden");
+ if(n===2||n===5)celebrate();
+ window.scrollTo(0,0);
+}
+function reveal(){
+ document.getElementById("letter").classList.remove("hidden");
+ celebrate();
+}
+function celebrate(){
+ for(let i=0;i<18;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.textContent=["💗","💕","✨","🎀"][i%4];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDelay=Math.random()*2+"s";
+  h.style.fontSize="25px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+ }
+ for(let i=0;i<7;i++){
+  let b=document.createElement("div");
+  b.className="balloon";
+  b.textContent=["🎈","💗","🎀"][i%3];
+  b.style.left=(i*14+3)+"vw";
+  b.style.animationDelay=i*.4+"s";
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),9000);
+ }
+}
+document.getElementById("photos").addEventListener("change",function(){
+ let g=document.getElementById("gallery");
+ g.innerHTML="";
+ Array.from(this.files).forEach(file=>{
+  let img=document.createElement("img");
+  img.src=URL.createObjectURL(file);
+  g.appendChild(img);
+ });
+});
+</script>
+</body>
+</html>
